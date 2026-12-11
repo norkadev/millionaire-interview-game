@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', Inter, system-ui, sans-serif;
+  color: #f7f8ff;
+  background: #100a18;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+.app-shell {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 15% 5%, rgba(139, 92, 246, .24), transparent 42%),
+    radial-gradient(ellipse at 90% 80%, rgba(192, 132, 252, .12), transparent 35%), #100a18;
+}
+.hero-title { max-width: 800px; letter-spacing: -0.045em !important; }
+.hero-title span { color: #c4b5fd; }
+.setup-card, .question-card {
+  border: 1px solid rgba(196, 181, 253, .16);
+  background: rgba(28, 19, 40, .86) !important;
+  backdrop-filter: blur(12px);
+}
+.game-status {
+  padding: 20px 24px;
+  border: 1px solid rgba(196, 181, 253, .16);
+  border-radius: 16px;
+  background: rgba(28, 19, 40, .86) !important;
+}
+.answer-option { min-height: 58px !important; }
+.option-letter {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  margin-right: 14px;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid rgba(196, 181, 253, .35);
+  border-radius: 50%;
+  font-weight: 700;
+}
+.code-example {
+  overflow-x: auto;
+  padding: 16px;
+  border: 1px solid rgba(196, 181, 253, .14);
+  border-radius: 12px;
+  background: rgba(10, 7, 16, .7) !important;
+  white-space: pre-wrap;
+}
+.code-example code { display: block; margin-top: 8px; color: #e9ddff; }
+.answer-feedback { animation: feedback-in .35s ease-out both; }
+@media (prefers-reduced-motion: no-preference) {
+  .setup-card { animation: rise-in .55s ease-out both; }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes feedback-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@media (max-width: 600px) {
+  .game-status { padding: 16px; }
+}
