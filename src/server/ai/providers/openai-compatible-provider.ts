@@ -1,6 +1,6 @@
-import { GenerateQuestionsResponseSchema, type GenerateQuestionsRequest } from '../../../domain/questions';
-import { buildQuestionPrompt } from '../prompt';
-import type { QuestionProvider } from '../provider';
+import { GenerateQuestionsResponseSchema, type GenerateQuestionsRequest } from '../../../domain/questions.js';
+import { buildQuestionPrompt } from '../prompt.js';
+import type { QuestionProvider } from '../provider.js';
 
 export class OpenAICompatibleQuestionProvider implements QuestionProvider {
   readonly name = 'openai-compatible';

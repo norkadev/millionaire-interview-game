@@ -1,6 +1,6 @@
-import { GenerateQuestionsResponseSchema, type GenerateQuestionsRequest } from '../../../domain/questions';
-import { buildQuestionPrompt, QUESTION_JSON_SCHEMA } from '../prompt';
-import type { QuestionProvider } from '../provider';
+import { GenerateQuestionsResponseSchema, type GenerateQuestionsRequest } from '../../../domain/questions.js';
+import { buildQuestionPrompt, QUESTION_JSON_SCHEMA } from '../prompt.js';
+import type { QuestionProvider } from '../provider.js';
 
 export class GeminiQuestionProvider implements QuestionProvider {
   readonly name = 'gemini';

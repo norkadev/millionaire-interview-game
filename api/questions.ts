@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { GenerateQuestionsRequestSchema } from '../src/domain/questions';
-import { createQuestionProvider } from '../src/server/ai/create-provider';
+import { GenerateQuestionsRequestSchema } from '../src/domain/questions.js';
+import { createQuestionProvider } from '../src/server/ai/create-provider.js';
 
 export const config = { maxDuration: 60 };
 

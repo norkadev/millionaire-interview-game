@@ -1,4 +1,4 @@
-import type { GenerateQuestionsRequest, GenerateQuestionsResponse } from '../../domain/questions';
+import type { GenerateQuestionsRequest, GenerateQuestionsResponse } from '../../domain/questions.js';
 
 export interface QuestionProvider {
   readonly name: string;

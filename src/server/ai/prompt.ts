@@ -1,4 +1,4 @@
-import type { GenerateQuestionsRequest } from '../../domain/questions';
+import type { GenerateQuestionsRequest } from '../../domain/questions.js';
 
 export function buildQuestionPrompt(request: GenerateQuestionsRequest): string {
   const beginnerCount = Math.round(request.count * 0.3);

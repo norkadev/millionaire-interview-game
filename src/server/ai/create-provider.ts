@@ -1,6 +1,6 @@
-import type { QuestionProvider } from './provider';
-import { GeminiQuestionProvider } from './providers/gemini-provider';
-import { OpenAICompatibleQuestionProvider } from './providers/openai-compatible-provider';
+import type { QuestionProvider } from './provider.js';
+import { GeminiQuestionProvider } from './providers/gemini-provider.js';
+import { OpenAICompatibleQuestionProvider } from './providers/openai-compatible-provider.js';
 
 export function createQuestionProvider(): QuestionProvider {
   switch ((process.env.AI_PROVIDER ?? 'gemini').toLowerCase()) {
