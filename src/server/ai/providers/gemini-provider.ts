@@ -11,7 +11,9 @@ export class GeminiQuestionProvider implements QuestionProvider {
     if (!apiKey) throw new Error('GEMINI_API_KEY is not configured.');
 
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), request.count <= 10 ? 25_000 : 50_000);
+    const timeoutMs = request.count <= 10 ? 55_000 : 50_000;
+    const timeoutSeconds = timeoutMs / 1_000;
+    const timeout = setTimeout(() => controller.abort(), timeoutMs);
     let response: Response;
     try {
       response = await fetch(
@@ -34,7 +36,7 @@ export class GeminiQuestionProvider implements QuestionProvider {
     } catch (error) {
       clearTimeout(timeout);
       if (error instanceof Error && error.name === 'AbortError') {
-        throw new Error(`Gemini did not answer within the ${request.count <= 10 ? 25 : 50}-second time limit.`);
+        throw new Error(`Gemini did not answer within the ${timeoutSeconds}-second time limit.`);
       }
       throw error;
     }
@@ -47,7 +49,7 @@ export class GeminiQuestionProvider implements QuestionProvider {
       payload = await response.json() as typeof payload;
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') {
-        throw new Error(`Gemini did not answer within the ${request.count <= 10 ? 25 : 50}-second time limit.`);
+        throw new Error(`Gemini did not answer within the ${timeoutSeconds}-second time limit.`);
       }
       throw error;
     } finally {

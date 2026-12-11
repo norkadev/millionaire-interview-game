@@ -62,7 +62,7 @@ export function SetupScreen({
             </Button>
             {loading && (
               <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'center' }}>
-                This can take a few seconds while the AI prepares your questions.
+                The AI may take up to 55 seconds to prepare questions. Backup questions are used if it times out.
               </Typography>
             )}
             <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>
